@@ -1,0 +1,44 @@
+# EvalCECRL — Project Instructions & Constraints
+
+This file provides the global rules, coding standards, and domain constraints for the **EvalCECRL** application. Every agent interaction must align with these guidelines.
+
+---
+
+## 1. Technical Stack & Core Rules
+- **React 19 & Vite**: Use React 19 functional components, modern Hooks, and clean JS modules.
+- **Tailwind CSS v4**: Styled using the Tailwind CSS v4 compiler. 
+  - Do NOT write custom CSS unless Tailwind variables or utilities are insufficient.
+  - Rely on native HSL themes and utility classes.
+- **Dexie.js (IndexedDB)**: Local-first persistence. 
+  - All operations with Dexie should use the database module at `src/db/database.js`.
+  - Always respect transaction boundaries (`db.transaction`) when performing bulk writes or multiple related edits.
+- **React Router v7**: Used for page navigation (`src/pages/*`).
+
+---
+
+## 2. Domain Context & Vocabulary
+This application is designed for teachers in professional high schools (Lycée Professionnel) to track student language progress according to the CECRL framework:
+- **CECRL Skills (Compétences)**:
+  - `ecouter`: Écouter et comprendre (Listening)
+  - `lire`: Lire (Reading)
+  - `sexprimer`: S'exprimer oralement en continu (Spoken production)
+  - `converser`: Prendre part à une conversation (Spoken interaction)
+  - `ecrire`: Écrire (Writing)
+- **Evaluation Grades**: Numeric ratings from `0` to `6` corresponding to level thresholds (A1, A2, B1, etc.).
+- **Anonymization**: Never store PII (First names, Last names, Emails) in the database. Students must be identified using randomly generated anonymous keys matching the pattern `STU-xxxxxxxx` (e.g., `STU-c4e92a18`).
+
+---
+
+## 3. Web & UI Design Principles
+- **Aesthetic Excellence**: Avoid generic styles. Use curated, harmonic color palettes, subtle glassmorphism, elegant dark modes, and modern typography (Google Fonts).
+- **Responsive Layout**: The UI must be optimized for both desktop viewports and tablet/mobile screens (often used in classrooms).
+- **Micro-Animations**: Add subtle hover and transitions effects to make the app feel alive and responsive.
+- **No Placeholders**: Never write placeholder components or stub endpoints. Always use fully functional code or visual generators.
+
+---
+
+## 4. Specialized Skills (Progressive Disclosure)
+When executing specific tasks, look up and apply the rules defined in the corresponding modular skill configuration:
+- For IndexedDB schema, queries, or database operations, load: [database-operations/SKILL.md](file:///c:/Source2/EvalCECRL/.agent/skills/database-operations/SKILL.md)
+- For styling views, layout design, or UI polish, load: [tailwind-styling/SKILL.md](file:///c:/Source2/EvalCECRL/.agent/skills/tailwind-styling/SKILL.md)
+- For CSV parsing, Papaparse mapping, or import/export procedures, load: [data-import-export/SKILL.md](file:///c:/Source2/EvalCECRL/.agent/skills/data-import-export/SKILL.md)
